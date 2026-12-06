@@ -1,0 +1,14 @@
+# Working notes (kept local)
+docs/DISCOVERIES/
+
+# Build output and dev pages (regenerate with demo/build.sh)
+demo/rakkeb-lack.html
+demo/rakkeb-dev.html
+demo/dev-*.html
+
+# Secrets and local env
+.env
+.env.*
+
+# OS
+.DS_Store

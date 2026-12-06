@@ -1,0 +1,7 @@
+{
+  "_note": "Counts made by eye from the generated photos (Muse Image 1.0). Prompted counts were not trusted. 'approx' marks items that overlap and are hard to count even by eye.",
+  "parts-a.jpg": { "wooden dowel": 4, "round metal cam lock disc": 4, "black screw": 5, "L-shaped hex Allen key": 1 },
+  "parts-b.jpg": { "wooden dowel": 2, "round metal cam lock disc": 3, "L-shaped hex Allen key": 1 },
+  "parts-c.jpg": { "wooden dowel": 7, "round metal cam lock disc": 4, "L-shaped hex Allen key": 1, "silver screw": { "count": 11, "approx": true } },
+  "half-built.jpg": { "table leg": 4, "L-shaped hex Allen key": 1 }
+}

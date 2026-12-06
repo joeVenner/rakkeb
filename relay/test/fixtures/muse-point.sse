@@ -1,0 +1,41 @@
+event: response.created
+data: {"response":{"background":false,"created_at":1794223117.0,"error":null,"id":"resp_6af1ac0d79714efe027a4416","incomplete_details":null,"instructions":null,"model":"muse-spark-1.3","object":"response","output":[],"parallel_tool_calls":true,"reasoning":{"effort":"minimal"},"service_tier":"default","status":"in_progress","store":false,"temperature":1.0,"tool_choice":"auto","tools":[],"top_logprobs":0,"top_p":1.0,"truncation":"disabled"},"sequence_number":0,"type":"response.created"}
+
+event: response.in_progress
+data: {"response":{"background":false,"created_at":1794223117.0,"error":null,"id":"resp_6af1ac0d79714efe027a4416","incomplete_details":null,"instructions":null,"model":"muse-spark-1.3","object":"response","output":[],"parallel_tool_calls":true,"reasoning":{"effort":"minimal"},"service_tier":"default","status":"in_progress","store":false,"temperature":1.0,"tool_choice":"auto","tools":[],"top_logprobs":0,"top_p":1.0,"truncation":"disabled"},"sequence_number":1,"type":"response.in_progress"}
+
+event: response.output_item.added
+data: {"item":{"id":"rs_6af1ac0d79714efe027a4416:rs_01a1c00815f676f18f9a1f53d227ccce","status":"in_progress","summary":[],"type":"reasoning"},"output_index":0,"sequence_number":2,"type":"response.output_item.added"}
+
+event: response.output_item.done
+data: {"item":{"encrypted_content":"Q-PaDgFkaA1ugBiFYwJvExVQwv4mP-5LM0T2uIODQKi_9YkYzec-vfQ0WcRXPmL_LpI718rXC9QtmRKeQwWRLIKyRV5tMe9GHJb2nXdDlgt_63BGIn5vyuZ_q5Q1pjMuEMFA8mDyb4MwYdcGPOwLptBvz4WriF4owsJ1N9EapHD8l7G0r2Gr1ojmaON-V0N2BE4psQsudyhkstvJJL7i7r5Ur_dvagiA2hsKdWkkl5wh79x8xu2GgjoieJF0pfotN30_g50LtmohvRos_T3SuUzT9FBtqXrr6lVZhfrLz_8O5YELHsyNprz-aJbtCQ8aua6CP-2e3qlIlgxLyLu_wvwRTR-rZg8BVX_fS2CGeS90AAv7DJLakMfZo5u2G8AquYF6y94ZUw-ZNp-B4Tswn2j8erZrsVC-_SjAGOUtXqJxycfnWJVVS4uvDvvqLfBzEEWodKPB9oM5hU3tBLD8Mbo1401GF6GzVcEBDNZJXS3jBQ-QcUsQScTeArvBimXJ-ORJ9GnnVdoR4VLTMtpm04cGD6NGedbMCT1uEpiOeRoIBroS5EFPmBlMC4XajKQK_LTGlv35lEsFRlZB7NFN0lKXbZ2M2t3zzeX6P07sHCEbCyYuP9kHhWKhuJ6CNwPofWeOtEyxhThGHej3QzXoEFxdpy8eSRE68eyKY-smL0XMaPIKuVQBxc2Zn2CazoW8tgqnfJiS7fnxqtnFdNL494EG16Kw_S79S_Yfe_DuCcO4-VyUrpSA829DGxU-XsKOg5OFw7NN1fCDy1dn4gz5Q4PGeUd6dPnxOf5aeJ5YvWvf-00qS1JxWQ3GcJfyz1scLqifFNdZi2wr5NFi2Xke8hWSWtJ5qh8yuB1wpe6NrFXdg80aA_zxCl9KEtxrps_3mUDcg2E9__tBVjKIYxHZRf1s20NYiRZXWJtmTDXj2aMGwRZWiuMtwQ0kBzZfA6J_FyQHv84CYWG45JPio7TKaI6SqRdllMVA4qqVkaBvTvlvnq1w1jHC5MaB5NE8bCtnW82JovqQmoa82F-_GpF8Opm7AWs9hTUb3SW59uqpPG62U-7VbkztiMBhu6JSdapGGz0P54o0cW9vtLE5YH6YsDwtpkTLB-GYc6ZleuI3cd_sI3j7wZAD1XS9FPDqhkMQ92cmx6YiUxUOrV0AfoMmAn7LiOnWnsQa8AoGIeU5cbsilry8S0wWvquNQBMShwd47jjc5_4Zu6UE8TAQIQcbrBiRM04V5NHgbyv1yA-K0Jd46cbM8HC80X-PRtJ83L9L6EeRSW3q2kG_5gYrMp_DZZHOfAP_5BBvkTj1X_gnJ0SGL8wHLmFXpZCijl301tKPUW-vS8E7WNx2gZpGK66yvvZES_wR36WaWxHBPd--_phpfp2jBQxefHdBfLUx15v_7ulvC_SFdf-9StmjRQ","id":"rs_6af1ac0d79714efe027a4416:rs_01a1c00815f676f18f9a1f53d227ccce","status":"completed","summary":[],"type":"reasoning"},"output_index":0,"sequence_number":3,"type":"response.output_item.done"}
+
+event: response.output_item.added
+data: {"item":{"content":[],"id":"msg_01a1c0081a2171808423e606020b1993","role":"assistant","status":"in_progress","type":"message"},"output_index":1,"sequence_number":4,"type":"response.output_item.added"}
+
+event: response.content_part.added
+data: {"content_index":0,"item_id":"msg_01a1c0081a2171808423e606020b1993","output_index":1,"part":{"annotations":[],"logprobs":[],"text":"","type":"output_text"},"sequence_number":5,"type":"response.content_part.added"}
+
+event: response.output_text.delta
+data: {"content_index":0,"delta":"<point>L","item_id":"msg_01a1c0081a2171808423e606020b1993","logprobs":[],"output_index":1,"sequence_number":6,"type":"response.output_text.delta"}
+
+event: response.output_text.delta
+data: {"content_index":0,"delta":"-shaped silver tool</point> It's at the top right of","item_id":"msg_01a1c0081a2171808423e606020b1993","logprobs":[],"output_index":1,"sequence_number":7,"type":"response.output_text.delta"}
+
+event: response.output_text.delta
+data: {"content_index":0,"delta":" the photo.","item_id":"msg_01a1c0081a2171808423e606020b1993","logprobs":[],"output_index":1,"sequence_number":8,"type":"response.output_text.delta"}
+
+event: response.output_text.done
+data: {"content_index":0,"item_id":"msg_01a1c0081a2171808423e606020b1993","logprobs":[],"output_index":1,"sequence_number":9,"text":"<point>L-shaped silver tool</point> It's at the top right of the photo.","type":"response.output_text.done"}
+
+event: response.content_part.done
+data: {"content_index":0,"item_id":"msg_01a1c0081a2171808423e606020b1993","output_index":1,"part":{"annotations":[],"logprobs":[],"text":"<point>L-shaped silver tool</point> It's at the top right of the photo.","type":"output_text"},"sequence_number":10,"type":"response.content_part.done"}
+
+event: response.output_item.done
+data: {"item":{"content":[{"annotations":[],"logprobs":[],"text":"<point>L-shaped silver tool</point> It's at the top right of the photo.","type":"output_text"}],"id":"msg_01a1c0081a2171808423e606020b1993","role":"assistant","status":"completed","type":"message"},"output_index":1,"sequence_number":11,"type":"response.output_item.done"}
+
+event: response.completed
+data: {"response":{"background":false,"completed_at":1794223119.0,"created_at":1794223117.0,"error":null,"id":"resp_6af1ac0d79714efe027a4416","incomplete_details":null,"instructions":null,"model":"muse-spark-1.3","object":"response","output":[{"encrypted_content":"Q-PaDgFj_Hi-AzdqHtbRN4gu37Ysfy7G7UCSrsqLX90sJNGYM4e5uhcxMpjUrhpREMrCF3MjXMBnrpwFGAJYfTmBxF70Nq3HQga6LyUDj8MbdLHi3l8LwgBLGLI5L-_34YoTUiV8E9W0Xg-1yiYBzZ9KJ89n5tWcAoVgOGgny9BPMLvKFxPfYk5EboufNo1Ety2VYmcHDdVkmri8ZwVag8SmSJIB7BXujViP6xZmAp1bobqKuTQSY8vjmIkfz8YQIjNDvY6Tg1gTl3tSjBGSvdlOWs1-rIm8PPnSG9p1rwKJy9wgJH2HUzsf-IpCHkWU-6Pp9AjI9mZafqIVzKXaasmBK4jjoM5mP2MXtNGDMPvrLpUmwA8qSLP91iP1Keb0Ix0r9A8HroFVNlP6CWdA1EtDqIVYiYidOqYIgEAzuRSvqjdDAPPDjWVxXcCBNwGuhWqNY7-ha28MI5uGQ4icccuNEnqXwD1cKoNtbYh2QNHnVGh-QEwv0ieV3i5AvBo2gGzV6GAskLeVsIXQiB9TS7iKZ5OoHZnMnRjDnPAelo1lepCdvwakNdK07P0N8aNw8ZI6EE93PYrvWWUD2AzbFzdSKuvnBuAc8rwdz2zbs2MhYvZHvOT8X2VA-caq0kjlYwf-w6Vq5XpPC5IYs3hfEPVgGPN5YuNiI3qliC3wa2QMlRvuOR189xHTq2wkAHSMK4iQ8o308u_-SmG0ecaLvMpJN3lP95bnwiLaI0e62yl2UpqBjDTXz8O9Wnd1FOpVJRUZnkSKgio7VATVFtGStizz4hV_v7KybdvNXhv0Qb30utMjL3Wjsw_cECUuZes3hsqD8voiKv-u1j2kxinq7RzUWh0hUZZNNNcDizsnJkUzONnIAl4mwxUtMzSc38_r1D3CTBftsmTvrVuIzQYpBogPpJG4Hbg-9giEwVNqwHbHnwFZCizBhtJ5ZxCP_0OX7wZIgyzNdlLLvyzuSzV86Gna4Vuwi2wARXSkWr3pU7w4AyllK8PDcbp7EyRxs79UzJdo2VjgHdyW1GN40-K28ka8RoP-ODOyvtX1GX4yzk-rZKEfG6temnXVUoX19p5Yd16Z9fmLhpyUnGq9y8OlNxZVLLnrtpF4ZFK98C7T1F9ramYOp7bAtohWq9-G0-KI42lKri_lPPre4G2pG9QTA5EIpiCN_x68Erl-JPD2-IyMLnqWKtc-iA47rovtV3HhRb9gTxnxrl5_QFtXYzfrXg8LW6jSxJj1arSTzmJy1zmQTZaK0-ukGiyXaMlg9ncOWySqkljlUUuEm8mHmTmaF2IzIoJ4H8r-Fc3gdRUcv0Vd2k3hei0DtPtdMsfjAmtZim7w5cjmAlnPJ4CoiOXvNM-0QCmLT7196VYLcHR2FNXK2mZibvXRHPB6gVzkJDRcyuozXXkiCdhc6NzaTA","id":"rs_6af1ac0d79714efe027a4416:rs_01a1c00815f676f18f9a1f53d227ccce","status":"completed","summary":[],"type":"reasoning"},{"content":[{"annotations":[],"logprobs":[],"text":"<point>L-shaped silver tool</point> It's at the top right of the photo.","type":"output_text"}],"id":"msg_01a1c0081a2171808423e606020b1993","role":"assistant","status":"completed","type":"message"}],"parallel_tool_calls":true,"reasoning":{"effort":"minimal"},"service_tier":"default","status":"completed","store":false,"temperature":1.0,"tool_choice":"auto","tools":[],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":931,"input_tokens_details":{"cached_tokens":0},"output_tokens":177,"output_tokens_details":{"reasoning_tokens":150},"total_tokens":1108}},"sequence_number":12,"type":"response.completed"}
+
+data: [DONE]
+

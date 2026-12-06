@@ -1,0 +1,33 @@
+
+<!-- ================= BUILD MODE (IOS=1 builds only) ================= -->
+<!-- The app's guided build: the stage fills the screen; these bars float over it and the details open in a sheet. -->
+<div class="bm" id="bm" hidden>
+  <div class="bm-top">
+    <div class="bm-row">
+      <button class="bm-pill" type="button" id="bm-exit"><span aria-hidden="true">‹</span><span id="bm-exit-t"></span></button>
+      <span class="bm-count" id="bm-count" hidden></span>
+      <button class="bm-pill" type="button" id="bm-details" aria-haspopup="dialog" aria-controls="bm-sheet"><span id="bm-details-t"></span></button>
+    </div>
+    <div class="bm-cap" role="status">
+      <span class="bm-meta" id="bm-meta"></span>
+      <b class="bm-title" id="bm-title"></b>
+      <div class="bm-bar" aria-hidden="true"><i id="bm-bar"></i></div>
+    </div>
+  </div>
+  <div class="bm-foot">
+    <p class="bm-hint" id="bm-hint" hidden><i aria-hidden="true"></i><span id="bm-hint-t"></span></p>
+    <div class="bm-bottom">
+      <button class="bm-ic" type="button" id="bm-prev"><span aria-hidden="true">‹</span></button>
+      <button class="bm-ic" type="button" id="bm-replay"><span aria-hidden="true">↺</span></button>
+      <button class="bm-ic bm-play" type="button" id="bm-play" aria-pressed="false"><span aria-hidden="true" id="bm-play-i"></span></button>
+      <button class="bm-ic" type="button" id="bm-next"><span aria-hidden="true">›</span></button>
+      <button class="bm-main" type="button" id="bm-main"></button>
+    </div>
+  </div>
+</div>
+<div class="bm-scrim" id="bm-scrim" hidden></div>
+<section class="bm-sheet" id="bm-sheet" role="dialog" aria-modal="true" aria-labelledby="bm-sheet-h" hidden>
+  <div class="bm-grab" aria-hidden="true"></div>
+  <div class="bm-sheet-head"><h2 class="sr" id="bm-sheet-h"></h2><button class="bm-pill" type="button" id="bm-close"></button></div>
+  <div class="bm-sheet-body" id="bm-sheet-body"></div>
+</section>

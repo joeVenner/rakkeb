@@ -1,0 +1,106 @@
+# Generate the Xcode project with `xcodegen` (the .xcodeproj is generated and git-ignored).
+name: Rakkeb
+options:
+  bundleIdPrefix: com.joevenner
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Rakkeb:
+    type: application
+    platform: iOS
+    sources:
+      - path: Rakkeb
+        excludes: [Web/**, Resources/**]
+      # folder references: copied as-is, so the guide's relative paths keep working
+      - path: Rakkeb/Web
+        type: folder
+        buildPhase: resources
+      - path: Rakkeb/Resources/Thumbs
+        type: folder
+        buildPhase: resources
+      - path: Rakkeb/Resources/Art
+        type: folder
+        buildPhase: resources
+      - path: Rakkeb/Resources/Voice
+        type: folder
+        buildPhase: resources
+    preBuildScripts:
+      # the offline guide and products.json are generated from demo/src on every build
+      - name: Build offline guide
+        script: |
+          # appended, not prepended, so a system tool is never shadowed; review demo/ changes before building a PR
+          export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+          cd "$SRCROOT/../demo" && IOS=1 ./build.sh
+        basedOnDependencyAnalysis: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.joevenner.rakkeb
+        # Yassir's Apple Developer team (an identifier, not a secret): automatic signing for device runs
+        DEVELOPMENT_TEAM: 7877JLKPRQ
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_CFBundleDisplayName: Rakkeb
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UIUserInterfaceStyle: Light
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        # Pro live call: the camera frame goes out only with a question; speech is recognised on the phone
+        INFOPLIST_KEY_NSCameraUsageDescription: "The assistant sees your parts and your build during a call, and gets one frame when you ask."
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "The assistant listens for your questions while a call is open."
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Your words are turned into text on this phone. The recording never leaves it."
+      configs:
+        # Debug only: the private staging relay (Sign in with Apple, allowlisted accounts).
+        Debug:
+          RAKKEB_STAGING_RELAY_URL: "https://rakkeb-relay-staging.ylafrimi.workers.dev"
+        # The production relay that sells Pro (RelayConfig.productionHosts). Empty until it is deployed, so a
+        # release build hides Pro; set it to "https://rakkeb-relay.ylafrimi.workers.dev" then.
+        Release:
+          RAKKEB_RELAY_URL: ""
+    entitlements:
+      path: Rakkeb/Rakkeb.entitlements
+      properties:
+        com.apple.developer.applesignin: [Default]
+    info:
+      path: Rakkeb/Info.plist
+      properties:
+        RakkebStagingRelayURL: $(RAKKEB_STAGING_RELAY_URL)
+        RakkebRelayURL: $(RAKKEB_RELAY_URL)
+        # the system launch screen in the app's paper colour, so the intro follows it without a white flash
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIAppFonts:
+          - Web/fonts/Geist-Regular.ttf
+          - Web/fonts/Geist-Medium.ttf
+          - Web/fonts/Geist-SemiBold.ttf
+          - Web/fonts/GeistMono-Regular.ttf
+          - Web/fonts/GeistMono-Medium.ttf
+  RakkebTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [RakkebTests]
+    dependencies:
+      - target: Rakkeb
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.joevenner.rakkeb.tests
+schemes:
+  Rakkeb:
+    build:
+      targets:
+        Rakkeb: all
+        RakkebTests: [test]
+    run:
+      # local test store for the Pro subscriptions in the Simulator (no App Store Connect needed)
+      storeKitConfiguration: StoreKit/Rakkeb.storekit
+    test:
+      targets: [RakkebTests]

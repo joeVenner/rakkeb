@@ -1,0 +1,46 @@
+// Rakkeb Pro relay. Local `wrangler dev` (scripts/dev.sh) and a private staging deploy.
+// Secrets (never in this file):
+//   top level / dev: META_API_KEY, DEEPGRAM_API_KEY (optional), DEV_TOKEN (scripts/dev.sh only)
+//   staging: META_API_KEY, DEEPGRAM_API_KEY, SESSION_SECRET, STAGING_ALLOWED_SUBS, DISABLED (kill switch)
+//   production: META_API_KEY, DEEPGRAM_API_KEY, SESSION_SECRET, ACCOUNT_TOKEN_SECRET (never rotate), APPSTORE_ISSUER_ID,
+//               APPSTORE_KEY_ID, APPSTORE_PRIVATE_KEY (In-App Purchase .p8), DISABLED (kill switch)
+// AUTH_MODE "dev" and DEV_TOKEN must never appear in any environment here; test/config.test.ts enforces it.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rakkeb-relay",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  // Off, as in staging: invocation logs would keep request metadata, and the app promises the server keeps nothing.
+  "observability": { "enabled": false },
+  // No public *.workers.dev or preview URLs: production gets an explicit route.
+  "workers_dev": false,
+  "preview_urls": false,
+  // AUTH_MODE is deliberately not set at the top level: unset means the deny-all production chain,
+  // so an accidental top-level deploy cannot open the relay. scripts/dev.sh sets AUTH_MODE=dev locally.
+  // Production still needs, once Yassir approves creating them: a route on our domain, the rate limit bindings,
+  // vars { APPLE_AUDIENCE: "com.joevenner.rakkeb", APPSTORE_ALLOW_SANDBOX: "true" } and
+  // "d1_databases": [{ "binding": "USAGE_DB", "database_name": "rakkeb-usage", "database_id": "..." }] with schema/d1.sql.
+  // Until then the production chain has no D1 or App Store key and refuses everyone.
+
+  "env": {
+    // Private staging for the developer's own phone: Sign in with Apple, allowlisted accounts only.
+    // Deploy only with `npm run deploy:staging` (runs the catalogue export and the tests first).
+    "staging": {
+      "name": "rakkeb-relay-staging",
+      "workers_dev": true,
+      "preview_urls": false,
+      // Off: invocation logs would keep request metadata, and the app promises the server keeps nothing.
+      // Use `wrangler tail --env staging` while debugging instead.
+      "observability": { "enabled": false },
+      "vars": {
+        "AUTH_MODE": "staging",
+        "APPLE_AUDIENCE": "com.joevenner.rakkeb"
+      },
+      // Not inherited from the top level. Periods may only be 10 or 60 seconds.
+      "ratelimits": [
+        { "name": "RATE_LIMITER", "namespace_id": "4101", "simple": { "limit": 20, "period": 60 } },
+        { "name": "SESSION_LIMITER", "namespace_id": "4102", "simple": { "limit": 5, "period": 60 } }
+      ]
+    }
+  }
+}

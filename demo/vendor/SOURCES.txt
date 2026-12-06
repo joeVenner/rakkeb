@@ -1,0 +1,5 @@
+# Vendored for the offline iOS guide (IOS=1 ./build.sh). Same versions the web build loads from cdnjs / Google Fonts.
+# three.js r128: https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js (MIT)
+# gsap 3.12.5: https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js (GSAP standard licence)
+# Geist, Geist Mono: fonts.gstatic.com static instances via fonts.googleapis.com css2 (SIL OFL 1.1, fonts/OFL.txt)
+# Check: shasum -a 256 -c SHA256SUMS

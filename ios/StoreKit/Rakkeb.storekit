@@ -1,0 +1,31 @@
+{
+  "appPolicies" : { "eula" : "", "policies" : [ { "locale" : "en_US", "policyText" : "", "policyURL" : "" } ] },
+  "identifier" : "6C2F1B8A",
+  "nonRenewingSubscriptions" : [ ],
+  "products" : [ ],
+  "settings" : { "_failTransactionsEnabled" : false, "_locale" : "en_US", "_storefront" : "USA", "_storeKitErrors" : [ ] },
+  "subscriptionGroups" : [
+    {
+      "id" : "21000001",
+      "localizations" : [ { "description" : "Live help from the Rakkeb assistant", "displayName" : "Rakkeb Pro", "locale" : "en_US" } ],
+      "name" : "Rakkeb Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [ ], "codeOffers" : [ ], "displayPrice" : "3.99", "familyShareable" : false,
+          "groupNumber" : 1, "internalID" : "6740000001", "introductoryOffer" : null,
+          "localizations" : [ { "description" : "1.5 hours of live help each week", "displayName" : "Pro weekly", "locale" : "en_US" } ],
+          "productID" : "com.joevenner.rakkeb.pro.weekly", "recurringSubscriptionPeriod" : "P1W",
+          "referenceName" : "Pro weekly", "subscriptionGroupID" : "21000001", "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [ ], "codeOffers" : [ ], "displayPrice" : "9.99", "familyShareable" : false,
+          "groupNumber" : 1, "internalID" : "6740000002", "introductoryOffer" : null,
+          "localizations" : [ { "description" : "5 hours of live help each month", "displayName" : "Pro monthly", "locale" : "en_US" } ],
+          "productID" : "com.joevenner.rakkeb.pro.monthly", "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Pro monthly", "subscriptionGroupID" : "21000001", "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : { "major" : 4, "minor" : 0 }
+}
